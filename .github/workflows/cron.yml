@@ -1,0 +1,13 @@
+name: Brainrot Dispatch Cron
+
+on:
+  schedule:
+    - cron: '*/1 * * * *'  # every minute
+  workflow_dispatch:       # allows manual trigger from GitHub UI
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call Vercel API
+        run: curl -s https://brainrot-dispatch.vercel.app/
